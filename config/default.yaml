@@ -1,0 +1,25 @@
+# Universal Translator Core — Default Configuration
+
+ocn:
+  environment: development
+  log_level: INFO
+
+language:
+  default_source: auto
+  default_target: en
+  model_backend: nllb  # nllb | deepl | openai
+  domain_aware: true
+
+format:
+  supported: [rdf-turtle, json-ld, n-triples, cypher, csv, yaml, xml, ocn-native]
+  default_output: json-ld
+
+semantic:
+  alignment_threshold: 0.78
+  domains: [physics, biology, sociology, technology, philosophy, economics]
+
+api:
+  host: 0.0.0.0
+  port: 8082
+  workers: 4
+  auth_required: true
